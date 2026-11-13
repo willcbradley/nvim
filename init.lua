@@ -37,6 +37,20 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.undofile = true
 
+-- Avoid BG Color Error
+vim.g.termfeatures = {
+    osc52 = false,
+}
+
+-- Wrap Shortcut
+vim.keymap.set("n", "<M-z>", function()
+    vim.wo.wrap = not vim.wo.wrap
+    vim.wo.linebreak = vim.wo.wrap
+end, {
+    desc = "Toggle word wrapping",
+})
+vim.opt.breakindent = true
+
 -- ==========================================
 -- Keybindings
 -- ==========================================
